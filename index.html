@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minha Prateleira</title>
+  <link rel="stylesheet" href="assets/STYLE/style.css" />
+</head>
+<body>
+
+<div id="app">
+  <h1>Minha Prateleira</h1>
+  <p class="subtitle">Passe o mouse sobre um livro para ver os detalhes</p>
+
+  <div class="filters">
+
+    <div class="filter-group">
+      <span class="filter-label">Autor</span>
+      <select id="filter-autor" onchange="applyFilters()">
+        <option value="">Todos os autores</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <span class="filter-label">Gênero</span>
+      <select id="filter-genero" onchange="applyFilters()">
+        <option value="">Todos os gêneros</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <span class="filter-label">Nota mínima</span>
+      <div class="rating-filter">
+        <button class="rating-btn active" onclick="setRating(0, this)">Todas</button>
+        <button class="rating-btn" onclick="setRating(4, this)">4+ ★</button>
+        <button class="rating-btn" onclick="setRating(4.5, this)">4.5+ ★</button>
+      </div>
+    </div>
+
+    <span class="count-badge" id="count-badge">— livros</span>
+
+  </div>
+
+  <div class="shelf-container">
+    <div class="shelf" id="shelf"></div>
+    <div class="shelf-plank"></div>
+  </div>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>

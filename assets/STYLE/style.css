@@ -1,0 +1,314 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #f4f2ee;
+  min-height: 100vh;
+  padding: 2.5rem 1.5rem;
+  color: #1a1a1a;
+}
+
+#app {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* ── CABEÇALHO ── */
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: #888;
+  margin-bottom: 2rem;
+}
+
+/* ── FILTROS ── */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 2rem;
+  align-items: flex-end;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.filter-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: #aaa;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.filter-group select {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  padding: 7px 28px 7px 12px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  background: #fff;
+  color: #1a1a1a;
+  cursor: pointer;
+  min-width: 140px;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23999' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+}
+
+.filter-group select:focus {
+  outline: none;
+  border-color: #999;
+}
+
+.rating-filter {
+  display: flex;
+  gap: 6px;
+}
+
+.rating-btn {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 12px;
+  color: #888;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.rating-btn:hover {
+  border-color: #bbb;
+  color: #333;
+}
+
+.rating-btn.active {
+  background: #1a1a1a;
+  border-color: #1a1a1a;
+  color: #fff;
+  font-weight: 500;
+}
+
+.count-badge {
+  font-size: 12px;
+  color: #aaa;
+  margin-left: auto;
+}
+
+/* ── PRATELEIRA ── */
+.shelf-container {
+  position: relative;
+}
+
+.shelf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  padding: 20px 20px 0 20px;
+  background: #e8e4de;
+  border: 1px solid #d5d0c8;
+  border-radius: 12px 12px 0 0;
+  min-height: 240px;
+}
+
+.shelf-plank {
+  width: 100%;
+  height: 16px;
+  background: #c8bfb0;
+  border: 1px solid #b8ae9e;
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* ── LIVRO ── */
+.book-wrap {
+  perspective: 800px;
+  padding: 0 4px;
+  display: flex;
+  align-items: flex-end;
+  position: relative;
+}
+
+.book {
+  position: relative;
+  width: 54px;
+  transform-origin: bottom center;
+  transform: rotateY(0deg) translateY(0) scale(1);
+  transition: transform 0.32s cubic-bezier(0.25, 0.8, 0.25, 1), filter 0.32s;
+  cursor: pointer;
+  border-radius: 3px 4px 4px 3px;
+}
+
+.book-wrap:hover .book {
+  transform: rotateY(-12deg) translateY(-26px) scale(1.05);
+  filter: drop-shadow(4px 8px 18px rgba(0, 0, 0, 0.28));
+  z-index: 20;
+}
+
+.book-spine {
+  width: 100%;
+  height: 100%;
+  border-radius: 3px 4px 4px 3px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 4px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Sombra lateral esquerda (lombada) */
+.book-spine::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 5px;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 3px 0 0 3px;
+}
+
+/* Reflexo de luz */
+.book-spine::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.13) 0%, transparent 45%);
+  border-radius: 3px 4px 4px 3px;
+  pointer-events: none;
+}
+
+.book-title-spine {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  transform: rotate(180deg);
+  font-family: 'Playfair Display', serif;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+  max-height: 125px;
+  overflow: hidden;
+  letter-spacing: 0.02em;
+}
+
+.book-author-spine {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  transform: rotate(180deg);
+  font-size: 9px;
+  font-family: 'DM Sans', sans-serif;
+  margin-top: 6px;
+  letter-spacing: 0.03em;
+}
+
+/* ── TOOLTIP ──
+   É irmão do .book (não filho), por isso NÃO herda o rotateY.
+   O hover é disparado pelo .book-wrap pai. */
+.book-tooltip {
+  position: absolute;
+  bottom: calc(100% + 14px);
+  left: 50%;
+  width: 215px;
+  background: #fff;
+  border: 1px solid #e0ddd8;
+  border-radius: 10px;
+  padding: 13px;
+  pointer-events: none;
+  z-index: 200;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.13);
+
+  opacity: 0;
+  transform: translateX(-50%) translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.book-wrap:hover .book-tooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.tooltip-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 3px;
+  line-height: 1.3;
+}
+
+.tooltip-author {
+  font-size: 11px;
+  color: #888;
+  margin-bottom: 7px;
+  font-style: italic;
+}
+
+.tooltip-desc {
+  font-size: 11px;
+  color: #666;
+  line-height: 1.55;
+  margin-bottom: 9px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tooltip-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tooltip-genre {
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-weight: 500;
+}
+
+.tooltip-rating {
+  font-size: 12px;
+  font-weight: 500;
+  color: #1a1a1a;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.star {
+  color: #E8A000;
+}
+
+/* ── ESTADO VAZIO ── */
+.empty-state {
+  width: 100%;
+  padding: 50px;
+  text-align: center;
+  color: #aaa;
+  font-size: 14px;
+}
